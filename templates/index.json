@@ -336,20 +336,20 @@
         "photo_whLtem": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/popup_57ac1ae7-f8f2-442e-9698-597ba01340e1.jpg",
+            "image": "shopify://shop_images/1_996c1c91-3bb2-4e44-a008-d9aded579526.png",
             "location": "Half Moon Bay, CA",
             "handle": "@the_lin_family",
-            "bike_model": "MF-30",
+            "bike_model": "MF-33",
             "link": ""
           }
         },
         "photo_nr3aH3": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/MF-25-750x1080_f8cef4db-acf7-45ed-8582-6ddba808d996.jpg",
+            "image": "shopify://shop_images/3_c4d5725a-7c78-4a33-9ccb-6a5bf3c586e8.png",
             "location": "Portland, OR",
             "handle": "@jeanl_64",
-            "bike_model": "MF-30 · 700 mi",
+            "bike_model": "MF-33",
             "link": ""
           }
         },
@@ -366,10 +366,10 @@
         "photo_PLbVBJ": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_uqoh18uqoh18uqoh_621cade7-14f8-4960-9b9c-93866a183ca0.png",
+            "image": "shopify://shop_images/2_2d7db197-2445-4954-b956-27b4b1a5c8f0.png",
             "location": "Austin, TX",
             "handle": "@maria_kt",
-            "bike_model": "MF-30",
+            "bike_model": "MF-33",
             "link": ""
           }
         }
