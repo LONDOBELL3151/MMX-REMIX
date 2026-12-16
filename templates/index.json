@@ -192,6 +192,36 @@
         "bg_color": "#121212"
       }
     },
+    "179738823219541646": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_8ac0a38_zkMmBM": {
+          "type": "ai_gen_block_8ac0a38",
+          "settings": {
+            "product": "maxfoot-mf-33-passenger-electric-trike-2-adult-85-mile-range-orange",
+            "image": "shopify://shop_images/a9ff01de825d3e28a04ca109af5323ab_720.png",
+            "eyebrow": "MAXFOOT BEST SELLER",
+            "heading": "MAXFOOT MF-33",
+            "description": "<p>Feature Rear Passenger Seat for 2 Adults<br/>750W Rear Drive Motor<br/>Rear-Drive[Peak 1200W & 85N.m Torque]<br/>48V 20Ah Removable UL-Certified Battery</p>",
+            "button_label": "Shop product",
+            "desktop_width_percent": 100,
+            "price_size": 26,
+            "background_color": "#F7F7F5",
+            "text_color": "#121212",
+            "accent_color": "#FFC000",
+            "button_color": "#121212",
+            "button_text_color": "#FFFFFF",
+            "corner_radius": 0,
+            "button_radius": 10
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_8ac0a38_zkMmBM"
+      ],
+      "settings": {}
+    },
     "lineup": {
       "type": "featured-collection",
       "blocks": {
@@ -226,6 +256,7 @@
         "product_pENM3z",
         "product_NQg4Fx"
       ],
+      "disabled": true,
       "settings": {
         "heading": "The lineup",
         "subheading": "Four trikes built for four kinds of families.",
@@ -530,6 +561,7 @@
     "trust",
     "story",
     "proof",
+    "179738823219541646",
     "lineup",
     "why",
     "press",
