@@ -225,10 +225,22 @@
     "lineup": {
       "type": "featured-collection",
       "blocks": {
+        "product_NQg4Fx": {
+          "type": "product",
+          "settings": {
+            "product": "mf-33-passenger-electric-tricycle-yellow"
+          }
+        },
         "product_cCAmdV": {
           "type": "product",
           "settings": {
             "product": "mf-35"
+          }
+        },
+        "product_pENM3z": {
+          "type": "product",
+          "settings": {
+            "product": "maxz-20-fat-tire-step-thru-electric-trike-maxfoot-mf-31-pangea-green"
           }
         },
         "product_8FqeYX": {
@@ -236,27 +248,14 @@
           "settings": {
             "product": "mf-25-step-thru-commuter-e-bike-burning-orange"
           }
-        },
-        "product_pENM3z": {
-          "type": "product",
-          "settings": {
-            "product": "maxfoot-mf-30-electric-assist-adult-tricycle-750w-front-suspension-neptune-blue"
-          }
-        },
-        "product_NQg4Fx": {
-          "type": "product",
-          "settings": {
-            "product": "mf-33-passenger-electric-tricycle-yellow"
-          }
         }
       },
       "block_order": [
+        "product_NQg4Fx",
         "product_cCAmdV",
-        "product_8FqeYX",
         "product_pENM3z",
-        "product_NQg4Fx"
+        "product_8FqeYX"
       ],
-      "disabled": true,
       "settings": {
         "heading": "The lineup",
         "subheading": "Four trikes built for four kinds of families.",
