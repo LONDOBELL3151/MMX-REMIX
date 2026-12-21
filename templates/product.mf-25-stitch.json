@@ -24,6 +24,7 @@
         },
         "promo_banner_WRnnbA": {
           "type": "promo_banner",
+          "disabled": true,
           "settings": {
             "tone": "accent",
             "icon": "clock",
@@ -727,6 +728,7 @@
         "subheading": "",
         "cta_text": "",
         "cta_link": "",
+        "bg": "light",
         "padding_top": 36,
         "padding_bottom": 36
       }
