@@ -11,7 +11,7 @@
 - **绝不碰**：`Desktop\maxfoot-theme\`（legacy 备份）、`Desktop\dawn\`（Dawn 原版 workspace，**不是**本工程）。
 - **同步链路**：`git push origin main` → GitHub → Shopify GitHub 整合 → CDN。**经常卡 5+ 分钟**；看到 `Update from Shopify for theme MMX-REMIX/main` bot commit 属正常。
 - **设计稿**：根目录 `pdp-mockup-*.html`（mf25-stitch 的设计来源，已在 `.gitignore`，仅本地参考）；`stitch_mf_35_trike_pdp_design.zip`（mf35-stitch 设计源，**未 gitignore——commit 前决定是否纳入**，当前仅解到 `temp_mf35_design/` 用作设计参考）。
-- **规模实测**：147 sections（144 liquid + 3 group）、63 templates（含 `customers/` 7 个账户模板 + `product.electric-dirt-bike.json` + `product.mf-35-stitch.json` + `page.black-friday.json`）、96 snippets、150 assets、**31 种语言 locale**。
+- **规模实测**：150 sections（147 liquid + 3 group）、64 templates（含 `customers/` 7 个账户模板 + `product.electric-dirt-bike.json` + `product.mf-35-stitch.json` + `page.black-friday.json` + `page.christmas.json`）、97 snippets、150 assets、**31 种语言 locale**。
 
 ## 1. 新对话开机序列
 
@@ -145,6 +145,24 @@
 - **已覆盖**：MF-35（Brooklyn Gray）、MF-30（5 色）、MF-33（2 色）、MF-31（2 色）、MF-32（2 色）= 12 个 SKU。
 - **注意**：商品描述**不会渲染在 PDP 上** —— `main-product.liquid` 的 schema 有 `description` block 但 liquid 里没渲染，且各模板也没挂。所以它是纯目录数据（正好是 agentic channel 要的）。要让人也看到得改主题。
 - **加新商品**：在 `build.py` 的 `PRODUCTS` 表加一行（product id → 家族 + 颜色 slug），在 `content.py` 加家族编辑层（MF-32 就是抄 MF-31 改轮径），然后 `build.py` → `check.py` → `push.py`。
+
+### 5.6 xmas-家族（圣诞活动页，2026-12 新增）
+
+- **背景**：把黑五页改成圣诞页。视觉方向 = **深绿 + 正红 + 暖金**，跟 bf- 的黑金完全是两套皮肤。模板 `templates/page.christmas.json`（黑五页 `page.black-friday.json` 保留不动）。
+- **配色从效果图上量的**（不是猜的）：底 `#0E281B`、面板 `#133A25`、红 `#C0392B`（按钮/徽章）/ `#9F262B`（ticker 条）、金 `#EDCD24`、产品卡 `#FFFFFF`。
+- **3 个 section + 1 共享样式 snippet**：
+  - `xmas-hero`：绿底 hero（桌面图 `GG.png` / 移动图 `G_994d807e…png`）+ 红胶章 + 金 kicker + 巨白标题 + **红框倒计时面板**（❄ 雪flake + 金色数字 DAYS/HRS/MIN/SEC）。hero **没有 CTA 按钮**（跟 bf 版不同）。
+  - `xmas-ticker`：红底黑字 marquee 促销条（黄描边 + 金色分隔点）。
+  - `xmas-offers`：两张 offer 卡（桌面 1200×850 / 移动 750×800），文案在上、按钮贴底，中间留给图里的车。
+  - `snippets/xmas-styles.liquid` 唯一 CSS 源，`.xmas-root` + `--xmas-*` token 隔离，**第五个家族**，与 `.bf-*` / `.mf25-*` / `.mf35-*` / `.sw-*` 互不污染。
+- **移动端 hero 的关键取舍**：移动端那张 1:2 竖图里，**车在画面 21%-40%**，灯串在 0-15%。所以「文案贴顶 + 车不被挡」做不到两全 —— 实测解法是**把媒体锚到 hero 下半部**（`.xmas-hero__media{top:50%}`）+ 顶部 90px 渐变过渡，代价是**灯串被裁掉**。要同时留住灯串，**必须重裁一版移动端图**（车放到 55%-80%）。
+- **倒计时**：`ends_at` 是 **text** 设置（Shopify schema **没有** `date` 类型），ISO 8601 带时区偏移；JS 用 `Date.parse()`。三条降级路径同 bf 版（正常 / 已过期 → 显 `ended_text` / 解析失败 → 整块隐藏）。
+- **复用段 + 圣诞配色**（都加了 `christmas` 选项，**默认值 = 原样，首页零影响**）：
+  - `featured-collection.liquid` → `bg: christmas`（绿底 + **白卡** + 红 HOLIDAY DEAL 徽章 + **金蝴蝶结**（CSS `::after` + 内联 SVG）+ 金规格值 + 红价格 + 红按钮）。另加 `badge_label` 设置 → 传给 `snippets/product-card.liquid` 的新参数（**没传就还是原来的 SALE / % OFF**）。
+  - `faq.liquid` → `bg: christmas`（绿底 + `#133A25` 卡 + 金 ❯ 图标）
+  - `cta-strip.liquid` → `bg: christmas`（绿底 + 金顶边 + 红按钮）
+  - `newsletter.liquid` → 新增 `bg` 设置（dark / christmas）→ 绿底 + 金标题 + 红按钮
+- **类名前缀** `.xmas-*`；文案硬编码英文（同其他家族）。
 
 ## 6. README 导航速查（深度文档入口）
 

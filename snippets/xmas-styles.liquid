@@ -1,0 +1,387 @@
+{%- comment -%}
+  Christmas campaign family — shared styles. Single CSS source for every
+  `xmas-*` section.
+
+  Scoped to `.xmas-root` with `--xmas-*` tokens so it never touches the
+  global theme or the other campaign families (`.bf-*`, `.mf25-*`, `.mf35-*`,
+  `.sw-*`). Follows the `mf35-stitch-styles` pattern.
+
+  Palette sampled from the design comp:
+    page bg   #0E281B    panel/cards  #133A25
+    red       #C0392B    ticker band  #9F262B
+    gold      #EDCD24    product card #FFFFFF
+{%- endcomment -%}
+
+<style>
+  .xmas-root {
+    --xmas-bg: #0E281B;
+    --xmas-panel: #133A25;
+    --xmas-surface: #16351F;
+    --xmas-red: #C0392B;
+    --xmas-red-deep: #9F262B;
+    --xmas-gold: #EDCD24;
+    --xmas-white: #FFFFFF;
+    --xmas-text: #FFFFFF;
+    --xmas-muted: rgba(255, 255, 255, 0.74);
+    --xmas-line: rgba(237, 205, 36, 0.22);
+    --xmas-display: 'Big Shoulders Display', system-ui, sans-serif;
+    --xmas-body: 'Inter Tight', system-ui, sans-serif;
+    --xmas-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --xmas-container: 1320px;
+    --xmas-gutter: 32px;
+    --xmas-radius: 4px;
+    font-family: var(--xmas-body);
+    color: var(--xmas-text);
+  }
+  .xmas-root * { box-sizing: border-box; }
+  .xmas-root img { display: block; }
+  .xmas-container {
+    max-width: var(--xmas-container);
+    margin: 0 auto;
+    padding-left: var(--xmas-gutter);
+    padding-right: var(--xmas-gutter);
+  }
+  .xmas-root a:focus-visible,
+  .xmas-root button:focus-visible {
+    outline: 2px solid var(--xmas-gold);
+    outline-offset: 3px;
+  }
+  .xmas-root h1, .xmas-root h2, .xmas-root h3,
+  .xmas-root h4, .xmas-root h5, .xmas-root h6 { color: var(--xmas-text); }
+
+  /* ---------- buttons ---------- */
+  .xmas-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--xmas-body);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 30px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+  }
+  .xmas-btn--red {
+    background: var(--xmas-red);
+    color: var(--xmas-white);
+    box-shadow: 0 8px 26px rgba(192, 57, 43, 0.3);
+  }
+  .xmas-btn--red:hover { background: #D64738; color: var(--xmas-white); transform: translateY(-2px); }
+  .xmas-btn--gold {
+    background: var(--xmas-gold);
+    color: var(--xmas-bg);
+    box-shadow: 0 8px 26px rgba(237, 205, 36, 0.24);
+  }
+  .xmas-btn--gold:hover { background: #F7DE55; color: var(--xmas-bg); transform: translateY(-2px); }
+  .xmas-btn--ghost {
+    background: transparent;
+    color: var(--xmas-text);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  .xmas-btn--ghost:hover { border-color: var(--xmas-gold); color: var(--xmas-gold); }
+
+  /* ---------- hero ---------- */
+  .xmas-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--xmas-bg);
+    color: var(--xmas-text);
+  }
+  .xmas-hero__media { position: absolute; inset: 0; z-index: 0; }
+  .xmas-hero__img { position: absolute; inset: 0; }
+  .xmas-hero__img img { width: 100%; height: 100%; object-fit: cover; }
+  .xmas-hero__img--mob { display: none; }
+  .xmas-hero__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(14, 40, 27, 0.96) 0%, rgba(14, 40, 27, 0.9) 28%, rgba(14, 40, 27, 0.5) 42%, rgba(14, 40, 27, 0.08) 58%, rgba(14, 40, 27, 0) 100%);
+  }
+  .xmas-hero__inner {
+    position: relative;
+    z-index: 2;
+    max-width: var(--xmas-container);
+    margin: 0 auto;
+    padding: clamp(56px, 8vw, 104px) var(--xmas-gutter);
+    min-height: clamp(520px, 68vh, 720px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .xmas-hero__badge {
+    display: inline-block;
+    font-family: var(--xmas-body);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--xmas-white);
+    background: var(--xmas-red);
+    padding: 8px 16px;
+    border-radius: 2px;
+  }
+  .xmas-hero__kicker {
+    font-family: var(--xmas-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--xmas-gold);
+    margin: 0;
+  }
+  .xmas-hero__heading {
+    font-family: var(--xmas-display);
+    font-weight: 900;
+    font-size: clamp(56px, 8.4vw, 118px);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin: 0;
+    max-width: 12ch;
+    text-shadow: 0 6px 34px rgba(0, 0, 0, 0.45);
+  }
+  .xmas-hero__sub {
+    font-size: clamp(15px, 1.4vw, 19px);
+    line-height: 1.5;
+    color: var(--xmas-muted);
+    margin: 0;
+    max-width: 34ch;
+  }
+  .xmas-hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; }
+
+  /* ---------- countdown panel ---------- */
+  .xmas-countdown {
+    position: relative;
+    margin-top: 10px;
+    padding: 16px 22px 18px;
+    width: min(470px, 100%);
+    border: 2px solid var(--xmas-red);
+    border-radius: var(--xmas-radius);
+    background: linear-gradient(180deg, rgba(192, 57, 43, 0.32) 0%, rgba(14, 40, 27, 0.82) 100%);
+  }
+  .xmas-countdown__flakes { position: absolute; top: 8px; color: var(--xmas-gold); font-size: 15px; line-height: 1; }
+  .xmas-countdown__flakes--l { left: 10px; }
+  .xmas-countdown__flakes--r { right: 10px; }
+  .xmas-countdown__label {
+    display: block;
+    text-align: center;
+    font-family: var(--xmas-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--xmas-white);
+    margin-bottom: 12px;
+  }
+  .xmas-countdown__cells { display: flex; gap: 10px; }
+  .xmas-countdown__cell {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    padding: 10px 4px 8px;
+    background: rgba(14, 40, 27, 0.66);
+    border: 1px solid rgba(237, 205, 36, 0.28);
+    border-radius: 2px;
+  }
+  .xmas-countdown__num {
+    display: block;
+    font-family: var(--xmas-display);
+    font-weight: 700;
+    font-size: clamp(30px, 3.6vw, 46px);
+    line-height: 1;
+    color: var(--xmas-gold);
+    font-variant-numeric: tabular-nums;
+  }
+  .xmas-countdown__unit {
+    display: block;
+    margin-top: 5px;
+    font-family: var(--xmas-mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .xmas-countdown__end { font-size: 14px; line-height: 1.5; color: var(--xmas-gold); margin: 0; text-align: center; }
+
+  /* ---------- ticker ---------- */
+  .xmas-ticker {
+    background: var(--xmas-red-deep);
+    color: var(--xmas-white);
+    overflow: hidden;
+    padding: 11px 0;
+    border-top: 1px solid var(--xmas-gold);
+    border-bottom: 1px solid var(--xmas-gold);
+  }
+  .xmas-ticker__track {
+    display: flex;
+    width: max-content;
+    animation: xmas-ticker-scroll var(--xmas-ticker-duration, 34s) linear infinite;
+  }
+  .xmas-ticker:hover .xmas-ticker__track { animation-play-state: paused; }
+  .xmas-ticker__group {
+    display: flex;
+    align-items: center;
+    flex: none;
+    white-space: nowrap;
+    font-family: var(--xmas-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .xmas-ticker__sep { display: inline-block; margin: 0 20px; color: var(--xmas-gold); font-size: 10px; }
+  @keyframes xmas-ticker-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- offers ---------- */
+  .xmas-offers { background: var(--xmas-bg); }
+  .xmas-offers__head { margin-bottom: 32px; max-width: 62ch; }
+  .xmas-offers__heading {
+    font-family: var(--xmas-display);
+    font-weight: 700;
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.02;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+  .xmas-offers__sub { font-size: 16px; line-height: 1.55; color: var(--xmas-muted); margin: 0; }
+  .xmas-offers__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .xmas-offer {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: stretch;
+    min-height: 430px;
+    overflow: hidden;
+    border-radius: var(--xmas-radius);
+    background: var(--xmas-surface);
+    border: 1px solid var(--xmas-line);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .xmas-offer:hover {
+    border-color: rgba(237, 205, 36, 0.6);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+    transform: translateY(-3px);
+  }
+  .xmas-offer__media { position: absolute; inset: 0; z-index: 0; }
+  .xmas-offer__img { position: absolute; inset: 0; }
+  .xmas-offer__img img { width: 100%; height: 100%; object-fit: cover; }
+  .xmas-offer__img--mob { display: none; }
+  .xmas-offer__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(14, 40, 27, 0.9) 0%, rgba(14, 40, 27, 0.74) 24%, rgba(14, 40, 27, 0.56) 42%, rgba(14, 40, 27, 0.76) 60%, rgba(14, 40, 27, 0.94) 100%);
+  }
+  .xmas-offer__body {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 26px 28px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .xmas-offer__kicker {
+    font-family: var(--xmas-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--xmas-gold);
+    margin: 0 0 8px;
+  }
+  .xmas-offer__heading {
+    font-family: var(--xmas-display);
+    font-weight: 700;
+    font-size: clamp(24px, 2.8vw, 38px);
+    line-height: 1.02;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+    max-width: 16ch;
+  }
+  .xmas-offer__value {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: var(--xmas-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--xmas-red);
+    color: var(--xmas-white);
+    padding: 8px 12px;
+    border-radius: 2px;
+    margin: 0 0 12px;
+  }
+  .xmas-offer__date {
+    font-family: var(--xmas-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    margin: 0 0 18px;
+  }
+  .xmas-offer__body .xmas-btn { margin-top: auto; align-self: flex-start; }
+
+  /* ---------- responsive ---------- */
+  @media screen and (max-width: 990px) {
+    .xmas-offers__grid { grid-template-columns: 1fr; }
+    .xmas-offer { min-height: 380px; }
+  }
+  @media screen and (max-width: 749px) {
+    .xmas-root { --xmas-gutter: 20px; }
+    /* the portrait art puts the bikes in the upper 40%, so the media is
+       anchored to the lower part of the hero and the copy sits above it */
+    .xmas-hero__media { top: 50%; }
+    .xmas-hero__media::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 90px;
+      background: linear-gradient(180deg, #0E281B 0%, rgba(14, 40, 27, 0) 100%);
+      pointer-events: none;
+    }
+    .xmas-hero__scrim {
+      background: linear-gradient(180deg, rgba(14, 40, 27, 0.96) 0%, rgba(14, 40, 27, 0.9) 34%, rgba(14, 40, 27, 0.55) 48%, rgba(14, 40, 27, 0.08) 62%, rgba(14, 40, 27, 0.55) 84%, rgba(14, 40, 27, 0.9) 100%);
+    }
+    .xmas-hero__inner {
+      min-height: 92svh;
+      min-height: max(92svh, 700px);
+      padding: 24px var(--xmas-gutter) 0;
+      justify-content: flex-start;
+      gap: 13px;
+    }
+    .xmas-hero__heading { font-size: clamp(46px, 13vw, 60px); max-width: 11ch; }
+    .xmas-hero__sub { font-size: 15px; max-width: 34ch; }
+    .xmas-countdown { max-width: none; padding: 13px 12px 14px; }
+    .xmas-countdown__label { font-size: 10px; letter-spacing: 0.14em; }
+    .xmas-countdown__cells { gap: 7px; }
+    .xmas-countdown__num { font-size: 30px; }
+    .xmas-offer__body { padding: 22px 20px 20px; }
+    .xmas-hero--has-mobile .xmas-hero__img--desk { display: none; }
+    .xmas-hero--has-mobile .xmas-hero__img--mob { display: block; }
+    .xmas-hero--no-image .xmas-hero__inner { min-height: auto; }
+    .xmas-hero--no-image .xmas-hero__media { top: 0; }
+    .xmas-offer--has-mobile .xmas-offer__img--desk { display: none; }
+    .xmas-offer--has-mobile .xmas-offer__img--mob { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-btn { transition: none; }
+    .xmas-btn:hover { transform: none; }
+    .xmas-offer:hover { transform: none; }
+    .xmas-ticker__track { animation: none; }
+  }
+</style>

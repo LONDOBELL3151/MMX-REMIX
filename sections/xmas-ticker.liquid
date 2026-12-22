@@ -1,0 +1,68 @@
+{%- liquid
+  assign s = section.settings
+-%}
+
+{% render 'xmas-styles' %}
+
+<section
+  class="xmas-root xmas-ticker"
+  style="--xmas-ticker-duration: {{ s.duration }}s;"
+  {{ section.shopify_attributes }}
+>
+  <div class="xmas-ticker__track">
+    {%- for group in (1..2) -%}
+      <div class="xmas-ticker__group"{% if group > 1 %} aria-hidden="true"{% endif %}>
+        {%- for repeat in (1..s.repeats) -%}
+          <span class="xmas-ticker__text">{{ s.text | escape }}</span>
+          <span class="xmas-ticker__sep">{{ s.separator | escape }}</span>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Xmas Ticker",
+  "tag": "section",
+  "class": "section-xmas-ticker",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Message",
+      "default": "HOLIDAY SALE - UP TO $1,100 OFF - FREE SHIPPING ON ALL BIKES - ORDER FOR CHRISTMAS DELIVERY - GIFT THE RIDE"
+    },
+    {
+      "type": "text",
+      "id": "separator",
+      "label": "Separator",
+      "default": "*"
+    },
+    {
+      "type": "range",
+      "id": "duration",
+      "label": "Scroll speed",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "unit": "s",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "repeats",
+      "label": "Repeats per loop",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Xmas Ticker"
+    }
+  ]
+}
+{% endschema %}

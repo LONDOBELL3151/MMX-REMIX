@@ -25,7 +25,9 @@
 
         {%- if card_product.compare_at_price > card_product.price -%}
           <span class="product-card__badge product-card__badge--sale">
-            {%- if settings.currency_code_enabled -%}
+            {%- if badge_label != blank -%}
+              {{ badge_label | escape }}
+            {%- elsif settings.currency_code_enabled -%}
               {{ card_product.compare_at_price | minus: card_product.price | times: 100 | divided_by: card_product.compare_at_price | round }}% OFF
             {%- else -%}
               SALE

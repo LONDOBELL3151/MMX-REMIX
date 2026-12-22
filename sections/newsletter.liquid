@@ -100,7 +100,23 @@
     </div>
   </div>
 {%- else -%}
-  <section class="newsletter" {{ section.shopify_attributes }}>
+  {%- style -%}
+    .newsletter--christmas {
+      background: #0E281B;
+      color: #fff;
+    }
+    .newsletter--christmas .newsletter__title { color: #EDCD24; }
+    .newsletter--christmas .newsletter__sub { color: rgba(255, 255, 255, 0.74); opacity: 1; }
+    .newsletter--christmas .newsletter__form .btn--primary {
+      background: #C0392B;
+      color: #fff;
+      border-color: #C0392B;
+      box-shadow: 0 2px 0 #C0392B;
+    }
+    .newsletter--christmas .newsletter__form .btn--primary:hover { background: #D64738; color: #fff; }
+    .newsletter--christmas .newsletter__form input:focus { outline-color: #EDCD24; }
+  {%- endstyle -%}
+  <section class="newsletter{% if s.bg == 'christmas' %} newsletter--christmas{% endif %}" {{ section.shopify_attributes }}>
     <div class="container newsletter__grid">
       <div class="newsletter__copy">
         <h2 class="newsletter__title">
@@ -180,6 +196,16 @@
       "id": "bg_color",
       "label": "Background color",
       "default": "#FFC000"
+    },
+    {
+      "type": "select",
+      "id": "bg",
+      "label": "Background",
+      "options": [
+        { "value": "dark", "label": "Dark" },
+        { "value": "christmas", "label": "Christmas" }
+      ],
+      "default": "dark"
     },
     {
       "type": "header",

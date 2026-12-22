@@ -1,0 +1,267 @@
+{%- liquid
+  assign s = section.settings
+  assign has_mobile_image = false
+  if s.image_mobile != blank
+    assign has_mobile_image = true
+  endif
+  assign has_image = false
+  if s.image != blank or s.image_mobile != blank
+    assign has_image = true
+  endif
+-%}
+
+{% render 'xmas-styles' %}
+
+<section
+  class="xmas-root xmas-hero{% if has_mobile_image %} xmas-hero--has-mobile{% endif %}{% unless has_image %} xmas-hero--no-image{% endunless %}"
+  {{ section.shopify_attributes }}
+>
+  <div class="xmas-hero__media" aria-hidden="true">
+    {%- if s.image != blank -%}
+      <div class="xmas-hero__img xmas-hero__img--desk">
+        {{
+          s.image
+          | image_url: width: 1920
+          | image_tag:
+            loading: 'eager',
+            widths: '750, 1100, 1500, 1920',
+            sizes: '100vw',
+            alt: s.image.alt | default: s.heading | escape
+        }}
+      </div>
+    {%- endif -%}
+    {%- if s.image_mobile != blank -%}
+      <div class="xmas-hero__img xmas-hero__img--mob">
+        {{
+          s.image_mobile
+          | image_url: width: 900
+          | image_tag:
+            loading: 'eager',
+            widths: '375, 550, 750, 900',
+            sizes: '100vw',
+            alt: s.image_mobile.alt | default: s.heading | escape
+        }}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="xmas-hero__scrim" aria-hidden="true"></div>
+
+  <div class="xmas-hero__inner">
+    {%- if s.badge_text != blank -%}
+      <span class="xmas-hero__badge">{{ s.badge_text | escape }}</span>
+    {%- endif -%}
+
+    {%- if s.kicker != blank -%}
+      <p class="xmas-hero__kicker">{{ s.kicker | escape }}</p>
+    {%- endif -%}
+
+    {%- if s.heading != blank -%}
+      <h1 class="xmas-hero__heading">{{ s.heading | escape }}</h1>
+    {%- endif -%}
+
+    {%- if s.subheading != blank -%}
+      <p class="xmas-hero__sub">{{ s.subheading | escape }}</p>
+    {%- endif -%}
+
+    {%- if s.ends_at != blank -%}
+      <div class="xmas-countdown" data-xmas-countdown data-ends-at="{{ s.ends_at | escape }}">
+        <span class="xmas-countdown__flakes xmas-countdown__flakes--l" aria-hidden="true">&#10052;</span>
+        <span class="xmas-countdown__flakes xmas-countdown__flakes--r" aria-hidden="true">&#10052;</span>
+        <span class="xmas-countdown__label">{{ s.countdown_label | escape }}</span>
+        <div class="xmas-countdown__cells" data-xmas-countdown-cells>
+          <div class="xmas-countdown__cell">
+            <span class="xmas-countdown__num" data-xmas-cd="days">--</span>
+            <span class="xmas-countdown__unit">Days</span>
+          </div>
+          <div class="xmas-countdown__cell">
+            <span class="xmas-countdown__num" data-xmas-cd="hours">--</span>
+            <span class="xmas-countdown__unit">Hours</span>
+          </div>
+          <div class="xmas-countdown__cell">
+            <span class="xmas-countdown__num" data-xmas-cd="minutes">--</span>
+            <span class="xmas-countdown__unit">Minutes</span>
+          </div>
+          <div class="xmas-countdown__cell">
+            <span class="xmas-countdown__num" data-xmas-cd="seconds">--</span>
+            <span class="xmas-countdown__unit">Seconds</span>
+          </div>
+        </div>
+        <p class="xmas-countdown__end" data-xmas-countdown-end hidden>{{ s.ended_text | escape }}</p>
+        <span class="visually-hidden">Ends {{ s.ends_at | date: '%B %-d, %Y' }}.</span>
+      </div>
+    {%- endif -%}
+
+    {%- if s.button_text != blank or s.button2_text != blank -%}
+      <div class="xmas-hero__cta">
+        {%- if s.button_text != blank -%}
+          <a class="xmas-btn xmas-btn--red" href="{{ s.button_link | default: '#' }}">{{ s.button_text | escape }}</a>
+        {%- endif -%}
+        {%- if s.button2_text != blank -%}
+          <a class="xmas-btn xmas-btn--ghost" href="{{ s.button2_link | default: '#' }}">{{ s.button2_text | escape }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (() => {
+    const roots = document.querySelectorAll('[data-xmas-countdown]');
+    if (!roots.length) return;
+
+    roots.forEach((root) => {
+      const target = Date.parse(root.dataset.endsAt || '');
+
+      const cells = root.querySelector('[data-xmas-countdown-cells]');
+      const endNote = root.querySelector('[data-xmas-countdown-end]');
+
+      if (!Number.isFinite(target)) {
+        root.hidden = true;
+        return;
+      }
+
+      const num = {
+        days: root.querySelector('[data-xmas-cd="days"]'),
+        hours: root.querySelector('[data-xmas-cd="hours"]'),
+        minutes: root.querySelector('[data-xmas-cd="minutes"]'),
+        seconds: root.querySelector('[data-xmas-cd="seconds"]')
+      };
+
+      const pad = (value) => String(value).padStart(2, '0');
+      let finished = false;
+      let timer = null;
+
+      const tick = () => {
+        const diff = target - Date.now();
+
+        if (diff <= 0) {
+          if (!finished) {
+            finished = true;
+            if (cells) cells.hidden = true;
+            if (endNote) endNote.hidden = false;
+          }
+          clearInterval(timer);
+          return;
+        }
+
+        const total = Math.floor(diff / 1000);
+        if (num.days) num.days.textContent = pad(Math.floor(total / 86400));
+        if (num.hours) num.hours.textContent = pad(Math.floor(total / 3600) % 24);
+        if (num.minutes) num.minutes.textContent = pad(Math.floor(total / 60) % 60);
+        if (num.seconds) num.seconds.textContent = pad(total % 60);
+      };
+
+      tick();
+      timer = setInterval(tick, 1000);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Xmas Hero",
+  "tag": "section",
+  "class": "section-xmas-hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop image (1920x820)",
+      "info": "Landscape. Keep the left 40% dark for the copy and the bikes on the right."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image (1080x2160)",
+      "info": "Portrait 1:2. Bikes sit in the upper 40% of the frame, the copy sits above them."
+    },
+    {
+      "type": "header",
+      "content": "Copy"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge",
+      "default": "CHRISTMAS HOLIDAY SALE"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "MERRY & BRIGHT SAVINGS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "CHRISTMAS SALE"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Up to $1,100 off select electric trikes and e-bikes. Give the gift of adventure this Christmas!"
+    },
+    {
+      "type": "header",
+      "content": "Countdown"
+    },
+    {
+      "type": "text",
+      "id": "ends_at",
+      "label": "Ends at",
+      "default": "2026-12-18T23:59:59-08:00",
+      "info": "ISO 8601 with timezone offset, e.g. 2026-12-18T23:59:59-08:00"
+    },
+    {
+      "type": "text",
+      "id": "countdown_label",
+      "label": "Countdown label",
+      "default": "HOLIDAY SHIPPING COUNTDOWN"
+    },
+    {
+      "type": "text",
+      "id": "ended_text",
+      "label": "Ended text",
+      "default": "Holiday shipping has closed. Join the list to hear about the next drop."
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Primary button text",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "button2_text",
+      "label": "Secondary button text",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "Secondary button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Xmas Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -21,6 +21,22 @@
     .cta-strip-{{ section.id }} .btn--primary:hover { background: #FFD340; color: var(--color-primary); }
     .cta-strip-{{ section.id }} .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
   {%- endif -%}
+  {%- if s.bg == 'christmas' -%}
+    .cta-strip-{{ section.id }} {
+      background: #0E281B;
+      color: #fff;
+      border-top: 3px solid #EDCD24;
+    }
+    .cta-strip-{{ section.id }} .cta-strip__title { color: #fff; }
+    .cta-strip-{{ section.id }} .cta-strip__sub { color: rgba(255, 255, 255, 0.74); opacity: 1; }
+    .cta-strip-{{ section.id }} .btn--primary {
+      background: #C0392B;
+      color: #fff;
+      border-color: #C0392B;
+    }
+    .cta-strip-{{ section.id }} .btn--primary:hover { background: #D64738; color: #fff; }
+    .cta-strip-{{ section.id }} .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+  {%- endif -%}
 {%- endstyle -%}
 
 <section class="cta-strip cta-strip-{{ section.id }}" {{ section.shopify_attributes }}>
@@ -66,7 +82,8 @@
       "label": "Background",
       "options": [
         { "value": "yellow", "label": "Yellow" },
-        { "value": "black", "label": "Black" }
+        { "value": "black", "label": "Black" },
+        { "value": "christmas", "label": "Christmas" }
       ],
       "default": "yellow"
     }

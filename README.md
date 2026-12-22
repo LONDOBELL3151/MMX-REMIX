@@ -25,8 +25,8 @@
 | 7 | [Liquid 编码规范](#7-liquid-编码规范) | settings、blocks、媒体、`\| t` 陷阱 |
 | 8 | [CSS 架构规范](#8-css-架构规范) | 分层、命名、模式 |
 | 9 | [JavaScript 规范](#9-javascript-规范) | maxfoot.js、data-attrs、defer |
-| 10 | [Section 库（全部 147）](#10-section-库全部-147) | 文件位置、用途、当前状态 |
-| 11 | [Page 模板（全部 63）](#11-page-模板全部-63) | 哪个模板配哪些 sections |
+| 10 | [Section 库（全部 150）](#10-section-库全部-150) | 文件位置、用途、当前状态 |
+| 11 | [Page 模板（全部 64）](#11-page-模板全部-64) | 哪个模板配哪些 sections |
 | 12 | [Product Card 完整规范](#12-product-card-完整规范) | 两种 card、metafields、rating |
 | 13 | [全局组件 (header / footer / cart)](#13-全局组件) | 跨页面共用元素 |
 | 14 | [App 集成 (Impact-cart / Judge.me / Pagefly)](#14-app-集成) | 第三方 app 怎么挂的 |
@@ -1151,6 +1151,9 @@ main-product → collapsible-content (multiple rows) → related-products → mu
 | `video.liquid` | 视频 section |
 | `why-features-grid.liquid` | why + features grid |
 | `why-maxfoot.liquid` | why maxfoot 3 pillar |
+| `xmas-hero.liquid` | **圣诞 hero**（绿底 + 红框倒计时面板，详见 §10.9） |
+| `xmas-ticker.liquid` | **圣诞滚动促销条**（红底 marquee） |
+| `xmas-offers.liquid` | **圣诞双档 offer 卡**（文案在上、按钮贴底） |
 
 </details>
 
@@ -1221,7 +1224,31 @@ main-product → collapsible-content (multiple rows) → related-products → mu
 
 ---
 
-## 11. Page 模板（全部 63）
+### 10.9 圣诞活动页（xmas- 家族）
+
+黑五页的圣诞版，模板 `templates/page.christmas.json`（黑五模板 `page.black-friday.json` 保留）。视觉方向 **深绿 + 正红 + 暖金**，跟 bf- 的黑金是两套皮肤。
+
+| 段落 | 用什么 | 说明 |
+|---|---|---|
+| 1 hero + 倒计时 | **新** `xmas-hero` | 绿底 + 红胶章 + 金 kicker + 巨白标题 + **红框倒计时面板**（❄ + 金色数字）。**hero 没有 CTA 按钮** |
+| 2 滚动促销条 | **新** `xmas-ticker` | 红底 marquee，黄描边 + 金色分隔点 |
+| 3 双档 offer | **新** `xmas-offers` | 两张图卡，**文案在上、按钮贴底**，中间留给图里的车 |
+| 4 商品网格 | 复用 `featured-collection`（`bg: christmas`） | 绿底 + **白卡** + 红 `HOLIDAY DEAL` 徽章 + **金蝴蝶结** + 金规格值 + 红价格 + 红按钮 |
+| 5 FAQ | 复用 `faq.liquid`（`bg: christmas`） | 绿底 + `#133A25` 卡 + 金 ❯ |
+| 6 底部 CTA | 复用 `cta-strip`（`bg: christmas`） | 绿底 + 金顶边 + 红按钮 |
+| 7 邮件订阅 | 复用 `newsletter.liquid`（`bg: christmas`） | 绿底 + 金标题 + 红按钮 |
+
+**配色（从效果图量的）**：底 `#0E281B` · 面板 `#133A25` · 红 `#C0392B`（按钮/徽章）/ `#9F262B`（ticker） · 金 `#EDCD24` · 产品卡 `#FFFFFF`。
+
+**复用段加圣诞配色**：`featured-collection` / `faq.liquid` / `cta-strip.liquid` / `newsletter.liquid` 都加了 `christmas` 选项，**默认值 = 原样 → 首页零影响**。`featured-collection` 另加 `badge_label` 设置 → 传给 `snippets/product-card.liquid` 的新参数（不传就还是 SALE / % OFF）。
+
+**移动端 hero 的取舍（重要）**：移动端那张 1:2 竖图里**车在画面 21%-40%、灯串在 0-15%**。「文案贴顶」和「车不被挡」在原图上做不到两全 —— 实测解法是**把媒体锚到 hero 下半部**（`.xmas-hero__media{top:50%}` + 顶部 90px 渐变过渡），代价是**灯串被裁掉**。要同时留住灯串，**必须重裁一版移动端图**（车放到 55%-80%）。
+
+**图片 handle**（admin 传的，改模板时要一起写回，否则被 GitHub 整合清空 —— §15.29）：桌面 hero `GG.png` · 移动 hero `G_994d807e-d3cf-4ffb-b8e9-fadba84f064f.png` · offer 桌面 `351200.png` / `252.png` · offer 移动 `35M_cd69b2d2-664e-4245-bc02-62c8ec33f622.png` / `25m.png`。
+
+---
+
+## 11. Page 模板（全部 64）
 
 > 注意：模板 JSON 头部有 `/* ... */` 注释（JSONC），脚本解析需先 strip。以下列的是主要模板；完整清单以 `git ls-files templates/` 为准。
 
@@ -1248,6 +1275,7 @@ main-product → collapsible-content (multiple rows) → related-products → mu
 | `page.payment-plan.json` | 付款计划 | rich-text |
 | `page.prime-day.json` | Prime Day | **单独 template，不挂首页** |
 | `page.black-friday.json` | **黑五活动页**（详见 §10.8） | bf-hero + bf-ticker + bf-offers + featured-collection + faq + cta-strip + newsletter（7 sections） |
+| `page.christmas.json` | **圣诞活动页**（详见 §10.9） | xmas-hero + xmas-ticker + xmas-offers + featured-collection + faq + cta-strip + newsletter（7 sections） |
 | `page.test-page.json` | 测试 | 各种 sections |
 | `page.judgeme_all_reviews.liquid` | Judge.me 全部评价 | liquid page |
 | `page.pormo.json` / `page.register-page.json` / `page.reviewp.json` / `page.get-your-special-discount.json` | 各种 landing | 各种 |
@@ -1595,6 +1623,12 @@ main-product → collapsible-content (multiple rows) → related-products → mu
 - Shopify GitHub 整合把 main 分支的版本推回 theme branch → **你在 admin 传的图片 / 删的按钮 / 改的文案会被仓库里的版本覆盖**
 - 所以每次改某个 page template，都要把它在 admin 里的当前值一起写回仓库（图片 handle 写成 `shopify://shop_images/<文件名>`）
 - 判断有没有被覆盖：`curl https://maxfoot.bike/pages/<handle>` 看渲染出来的 srcset / 按钮在不在，再跟仓库里的 JSON 对一遍
+
+### 15.30 section 的 `<style>` 块里可以写行内 `{% if %}`
+- Liquid **先渲染再输出 CSS**，所以 `{%- style -%}` 块里写 `{% if s.bg == 'dark' %}#0E0E0E{% elsif %}...{% endif %}` 完全合法，出来的就是一行纯 CSS
+- 但**任何非 Liquid 的静态预览工具**（自己拼 HTML 抓 CSS、或用正则抽 `<style>` 块）解不开这个条件 → 浏览器会当整条规则无效丢弃 → **预览和线上不一致**
+- 所以本地预览 section 时，要么用 `shopify theme dev`（真 Liquid），要么把条件块在预览脚本里手动解析掉
+- 同理：`<style>` 块里的 `{{ section.id }}` 在静态预览里是字面量，抽出来要自己替换成固定 id，否则 scoped 选择器全废（class 名对不上 → 样式不生效，**页面看起来像没样式**）
 
 ---
 

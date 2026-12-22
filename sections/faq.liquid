@@ -30,6 +30,19 @@
     .faq-{{ section.id }} .btn--outline { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
     .faq-{{ section.id }} .btn--outline:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-primary); }
   {%- endif -%}
+  {%- if s.bg == 'christmas' -%}
+    .faq-{{ section.id }} { background: #0E281B; color: #fff; }
+    .faq-{{ section.id }} .section__title { color: #fff; }
+    .faq-{{ section.id }} .section__sub { color: rgba(255, 255, 255, 0.74); }
+    .faq-{{ section.id }} .faq__item { background: #133A25; border-color: rgba(237, 205, 36, 0.2); }
+    .faq-{{ section.id }} .faq__item[open] { border-color: rgba(237, 205, 36, 0.55); }
+    .faq-{{ section.id }} .faq__item summary { color: #fff; }
+    .faq-{{ section.id }} .faq__item summary:hover { background: rgba(237, 205, 36, 0.07); }
+    .faq-{{ section.id }} .faq__a { color: rgba(255, 255, 255, 0.72); }
+    .faq-{{ section.id }} .faq__icon { color: #EDCD24; }
+    .faq-{{ section.id }} .btn--outline { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+    .faq-{{ section.id }} .btn--outline:hover { background: #C0392B; border-color: #C0392B; color: #fff; }
+  {%- endif -%}
 {%- endstyle -%}
 
 <section class="section section--faq faq-{{ section.id }} section--soft" {{ section.shopify_attributes }}>
@@ -93,7 +106,8 @@
       "label": "Background",
       "options": [
         { "value": "light", "label": "Light" },
-        { "value": "dark", "label": "Dark" }
+        { "value": "dark", "label": "Dark" },
+        { "value": "christmas", "label": "Christmas" }
       ],
       "default": "light"
     },
