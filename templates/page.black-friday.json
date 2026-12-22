@@ -128,6 +128,12 @@
     "deals": {
       "type": "featured-collection",
       "blocks": {
+        "product_mf33": {
+          "type": "product",
+          "settings": {
+            "product": "mf-33-passenger-electric-tricycle-yellow"
+          }
+        },
         "product_mf35": {
           "type": "product",
           "settings": {
@@ -140,12 +146,6 @@
             "product": "750w-maxz-20-step-thru-electric-trike-picton-blue"
           }
         },
-        "product_mf33": {
-          "type": "product",
-          "settings": {
-            "product": "mf-33-passenger-electric-tricycle-yellow"
-          }
-        },
         "product_mf25": {
           "type": "product",
           "settings": {
@@ -154,9 +154,9 @@
         }
       },
       "block_order": [
+        "product_mf33",
         "product_mf35",
         "product_mf30",
-        "product_mf33",
         "product_mf25"
       ],
       "name": "Black Friday Deals",
