@@ -178,29 +178,29 @@
         "question_savings": {
           "type": "question",
           "settings": {
-            "question": "How much can I save during Black Friday?",
-            "answer": "<p>Every bike on this page is already discounted - look for the strikethrough price on each card. Take advantage of the best prices of the year during our Black Friday event—don’t miss out! Please check the individual product pages for specific discount details.</p>"
+            "question": "How much can I save before Christmas?",
+            "answer": "<p>Every bike on this page is already discounted - look for the strikethrough price on each card. Take advantage of the best prices of the year during our Christmas event—don’t miss out! Please check the individual product pages for specific discount details.</p>"
           }
         },
         "question_dates": {
           "type": "question",
           "settings": {
-            "question": "When does the Black Friday sale end?",
-            "answer": "<p>Black Friday pricing runs through November 30. The countdown at the top of this page shows exactly how long is left.</p>"
+            "question": "When does the Christmas sale end?",
+            "answer": "<p>Christmas pricing runs through December 26. The countdown at the top of this page shows exactly how long is left.</p>"
           }
         },
         "question_shipping": {
           "type": "question",
           "settings": {
-            "question": "Is shipping included in the Black Friday price?",
+            "question": "Is shipping included in the Christmas price?",
             "answer": "<p>Yes. Shipping is free to all 48 contiguous US states, and orders ship from our California warehouse in 2-7 business days. Alaska, Hawaii and remote areas are excluded.</p>"
           }
         },
         "question_warranty": {
           "type": "question",
           "settings": {
-            "question": "Does the warranty still apply to Black Friday purchases?",
-            "answer": "<p>Absolutely. Every bike sold during the sale carries the same 2-year warranty on the motor, battery and frame, backed by our US-based support team. Black Friday is a discount, not a different product.</p>"
+            "question": "Does the warranty still apply to Christmas purchases?",
+            "answer": "<p>Absolutely. Every bike sold during the sale carries the same 2-year warranty on the motor, battery and frame, backed by our US-based support team. Christmas is a discount, not a different product.</p>"
           }
         },
         "question_payments": {
@@ -220,7 +220,7 @@
       ],
       "name": "Black Friday FAQ",
       "settings": {
-        "heading": "Black Friday questions",
+        "heading": "Christmas questions",
         "subheading": "Everything else you might be wondering about.",
         "cta_text": "Still have questions?",
         "cta_link": "mailto:sales@maxfoot.bike",
@@ -235,7 +235,7 @@
       "settings": {
         "title": "Ready to ride?",
         "subtitle": "Ships from our CA warehouse. Delivery in 2-7 business days.",
-        "button_text": "Shop Black Friday Deals",
+        "button_text": "Shop Christmas Deals",
         "button_link": "shopify://collections/all-products",
         "button2_text": "",
         "button2_link": "",
@@ -247,7 +247,7 @@
       "name": "BF Newsletter",
       "settings": {
         "title": "SEE THE DROP FIRST",
-        "subtitle": "Black Friday pricing, secret deals and restock alerts - straight to your inbox before they hit the site.",
+        "subtitle": "Christmas pricing, secret deals and restock alerts - straight to your inbox before they hit the site.",
         "show_first_name": false,
         "placeholder": "Your email",
         "button_label": "Get early access",
