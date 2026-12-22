@@ -46,6 +46,8 @@
         "offer_kEjbRc": {
           "type": "offer",
           "settings": {
+            "image": "shopify://shop_images/zuo.png",
+            "image_mobile": "shopify://shop_images/zuom.png",
             "kicker": "HOLIDAY ARRIVAL:",
             "heading": "LATEST FOLDING E-TRIKE",
             "value_text": "CHRISTMAS OFFER",
@@ -58,6 +60,8 @@
         "offer_Nqmbtc": {
           "type": "offer",
           "settings": {
+            "image": "shopify://shop_images/you.png",
+            "image_mobile": "shopify://shop_images/youm.png",
             "kicker": "FULL EVENT:",
             "heading": "OUR BIGGEST HOLIDAY SAVINGS OF THE YEAR",
             "value_text": "UP TO $1,100 OFF",
