@@ -26,7 +26,7 @@
 | 8 | [CSS 架构规范](#8-css-架构规范) | 分层、命名、模式 |
 | 9 | [JavaScript 规范](#9-javascript-规范) | maxfoot.js、data-attrs、defer |
 | 10 | [Section 库（全部 150）](#10-section-库全部-150) | 文件位置、用途、当前状态 |
-| 11 | [Page 模板（全部 64）](#11-page-模板全部-64) | 哪个模板配哪些 sections |
+| 11 | [Page 模板（全部 65）](#11-page-模板全部-65) | 哪个模板配哪些 sections |
 | 12 | [Product Card 完整规范](#12-product-card-完整规范) | 两种 card、metafields、rating |
 | 13 | [全局组件 (header / footer / cart)](#13-全局组件) | 跨页面共用元素 |
 | 14 | [App 集成 (Impact-cart / Judge.me / Pagefly)](#14-app-集成) | 第三方 app 怎么挂的 |
@@ -1252,7 +1252,7 @@ main-product → collapsible-content (multiple rows) → related-products → mu
 
 ---
 
-## 11. Page 模板（全部 64）
+## 11. Page 模板（全部 65）
 
 > 注意：模板 JSON 头部有 `/* ... */` 注释（JSONC），脚本解析需先 strip。以下列的是主要模板；完整清单以 `git ls-files templates/` 为准。
 
