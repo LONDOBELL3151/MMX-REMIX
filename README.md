@@ -1159,6 +1159,8 @@ main-product → collapsible-content (multiple rows) → related-products → mu
 
 ### 10.8 黑五活动页（bf- 家族）
 
+> ⚠️ **已不再挂模板**：黑五页（`page.black-friday.json`）在 2026-12 被改成圣诞页（见 §10.9）。下面这 4 个 `bf-*` section 仍然保留在主题编辑器里可用（黑金风格的现成套件），但**当前没有任何模板引用它们**。
+
 参考 `mooncool.com/pages/black-friday` 的结构做的**精简营销版**（7 段）。落地页 `templates/page.black-friday.json`，admin 建一个 handle = `black-friday` 的 page 即自动套用。
 
 **视觉方向 = 全黑金质感**：`#0E0E0E` 近黑底 + `#FFC000` 金色唯一亮色 + 颗粒噪点 + 黄色辉光。整页无白底段。
@@ -1246,6 +1248,8 @@ main-product → collapsible-content (multiple rows) → related-products → mu
 
 **图片 handle**（admin 传的，改模板时要一起写回，否则被 GitHub 整合清空 —— §15.29）：桌面 hero `GG.png` · 移动 hero `G_994d807e-d3cf-4ffb-b8e9-fadba84f064f.png` · offer 桌面 `351200.png` / `252.png` · offer 移动 `35M_cd69b2d2-664e-4245-bc02-62c8ec33f622.png` / `25m.png`。
 
+**两个模板，内容相同**：`page.black-friday.json`（线上已有的 handle，URL 还是 /pages/black-friday）和 `page.christmas.json`（干净 URL 用）。两个都指向同一套 xmas- section，**删掉任一个都不影响另一个**。想在 admin 里换干净 URL：把 page 的 URL slug 改成 `christmas`（或直接把 Theme template 选成 Christmas）。
+
 ---
 
 ## 11. Page 模板（全部 64）
@@ -1274,8 +1278,8 @@ main-product → collapsible-content (multiple rows) → related-products → mu
 | `page.coming-soon.json` | 即将推出 | 简单 |
 | `page.payment-plan.json` | 付款计划 | rich-text |
 | `page.prime-day.json` | Prime Day | **单独 template，不挂首页** |
-| `page.black-friday.json` | **黑五活动页**（详见 §10.8） | bf-hero + bf-ticker + bf-offers + featured-collection + faq + cta-strip + newsletter（7 sections） |
-| `page.christmas.json` | **圣诞活动页**（详见 §10.9） | xmas-hero + xmas-ticker + xmas-offers + featured-collection + faq + cta-strip + newsletter（7 sections） |
+| `page.black-friday.json` | **圣诞活动页**（旧 handle，线上已在跑这个 URL；与 page.christmas.json 内容相同） | xmas-hero + xmas-ticker + xmas-offers + featured-collection + faq + cta-strip + newsletter（7 sections） |
+| `page.christmas.json` | **圣诞活动页**（干净 URL 用；与 page.black-friday.json 内容相同） | 同上 |
 | `page.test-page.json` | 测试 | 各种 sections |
 | `page.judgeme_all_reviews.liquid` | Judge.me 全部评价 | liquid page |
 | `page.pormo.json` / `page.register-page.json` / `page.reviewp.json` / `page.get-your-special-discount.json` | 各种 landing | 各种 |

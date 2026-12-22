@@ -109,6 +109,8 @@
 
 ### 5.4 bf-家族（黑五活动页，2026-11 新增）
 
+> ⚠️ **已不再挂模板**：黑五页在 2026-12 被改成圣诞页（见 §5.6）。这 4 个 `bf-*` section 仍在主题编辑器里可用，但**当前没有模板引用**。
+
 - **背景**：参考 `mooncool.com/pages/black-friday` 做的**精简营销版**落地页。首页 hero 早已在跑 "BLACK FRIDAY 2026 EARLY ACCESS"（$1100 OFF MF-25 / $900 OFF MF-30），这次补一个专属会场页。模板 `templates/page.black-friday.json`，admin 建 handle = `black-friday` 的 page 即自动套用。
 - **2 个 section + 1 共享样式 snippet**：
   - `bf-hero`：黑五主视觉（桌面/移动双图 + eyebrow 胶章 + 巨字标题 + 黄下划线 + 副标题 + badge + **全期结束倒计时** + 发光 CTA）。倒计时 4 格 DAYS/HRS/MIN/SEC。
@@ -148,7 +150,7 @@
 
 ### 5.6 xmas-家族（圣诞活动页，2026-12 新增）
 
-- **背景**：把黑五页改成圣诞页。视觉方向 = **深绿 + 正红 + 暖金**，跟 bf- 的黑金完全是两套皮肤。模板 `templates/page.christmas.json`（黑五页 `page.black-friday.json` 保留不动）。
+- **背景**：把黑五页改成圣诞页。视觉方向 = **深绿 + 正红 + 暖金**，跟 bf- 的黑金完全是两套皮肤。**两个模板内容相同**：`templates/page.black-friday.json`（线上已有的 handle，URL 还是 /pages/black-friday）+ `templates/page.christmas.json`（干净 URL 用），都指向同一套 xmas- section，删掉任一个都不影响另一个。
 - **配色从效果图上量的**（不是猜的）：底 `#0E281B`、面板 `#133A25`、红 `#C0392B`（按钮/徽章）/ `#9F262B`（ticker 条）、金 `#EDCD24`、产品卡 `#FFFFFF`。
 - **3 个 section + 1 共享样式 snippet**：
   - `xmas-hero`：绿底 hero（桌面图 `GG.png` / 移动图 `G_994d807e…png`）+ 红胶章 + 金 kicker + 巨白标题 + **红框倒计时面板**（❄ 雪flake + 金色数字 DAYS/HRS/MIN/SEC）。hero **没有 CTA 按钮**（跟 bf 版不同）。
