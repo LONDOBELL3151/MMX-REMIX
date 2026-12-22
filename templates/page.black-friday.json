@@ -1,68 +1,78 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
-      "type": "xmas-hero",
-      "name": "Xmas Hero",
+      "type": "bf-hero",
+      "name": "BF Hero",
       "settings": {
         "image": "shopify://shop_images/GG.png",
         "image_mobile": "shopify://shop_images/G_994d807e-d3cf-4ffb-b8e9-fadba84f064f.png",
-        "badge_text": "CHRISTMAS HOLIDAY SALE",
-        "kicker": "MERRY & BRIGHT SAVINGS",
-        "heading": "CHRISTMAS SALE",
-        "subheading": "Up to $1,100 off select electric trikes and e-bikes. Give the gift of adventure this Christmas!",
-        "ends_at": "2026-12-24T23:59:59-08:00",
-        "countdown_label": "HOLIDAY SHIPPING COUNTDOWN",
-        "ended_text": "Holiday shipping has closed. Join the list to hear about the next drop.",
+        "eyebrow": "BLACK FRIDAY 2026",
+        "heading": "BLACK FRIDAY",
+        "subheading": "Up to $1,100 off select electric trikes and e-bikes. Don’t miss out—the lowest price of the year!",
+        "badge_text": "UP TO $1,100 OFF",
+        "ends_at": "2026-11-30T23:59:59-08:00",
+        "countdown_label": "Black Friday ends in",
+        "ended_text": "This deal has ended. More Black Friday savings are coming soon.",
         "button_text": "",
         "button_link": "",
         "button2_text": "",
-        "button2_link": ""
+        "button2_link": "",
+        "overlay_opacity": 20,
+        "text_align": "left"
       }
     },
     "ticker": {
-      "type": "xmas-ticker",
-      "name": "Xmas Ticker",
+      "type": "bf-ticker",
+      "name": "BF Ticker",
       "settings": {
-        "text": "HOLIDAY SALE - UP TO $1,100 OFF - FREE SHIPPING ON ALL BIKES - ORDER FOR CHRISTMAS DELIVERY - GIFT THE RIDE",
+        "text": "BLACK FRIDAY - UP TO $1,100 OFF - ENDS NOV 30 - FREE SHIPPING IN 48 STATES",
         "separator": "*",
-        "duration": 34,
+        "duration": 60,
         "repeats": 6
       }
     },
-    "offers": {
+    "xmas_offers_9TPyAg": {
       "type": "xmas-offers",
-      "name": "Xmas Offers",
       "blocks": {
-        "offer_arrival": {
+        "offer_kEjbRc": {
           "type": "offer",
           "settings": {
-            "image": "shopify://shop_images/351200.png",
-            "image_mobile": "shopify://shop_images/35M_cd69b2d2-664e-4245-bc02-62c8ec33f622.png",
             "kicker": "HOLIDAY ARRIVAL:",
             "heading": "LATEST FOLDING E-TRIKE",
             "value_text": "CHRISTMAS OFFER",
             "date_text": "IN STOCK NOW",
             "button_text": "SHOP HOLIDAY SALE",
-            "button_link": "shopify://collections/trike",
+            "button_link": "",
             "button_style": "gold"
           }
         },
-        "offer_full": {
+        "offer_Nqmbtc": {
           "type": "offer",
           "settings": {
-            "image": "shopify://shop_images/252.png",
-            "image_mobile": "shopify://shop_images/25m.png",
             "kicker": "FULL EVENT:",
             "heading": "OUR BIGGEST HOLIDAY SAVINGS OF THE YEAR",
             "value_text": "UP TO $1,100 OFF",
-            "date_text": "NOVEMBER 5 - DECEMBER 24",
+            "date_text": "NOVEMBER 5 - DECEMBER 18",
             "button_text": "SHOP HOLIDAY SALE",
-            "button_link": "shopify://collections/all-products",
+            "button_link": "",
             "button_style": "red"
           }
         }
       },
-      "block_order": ["offer_arrival", "offer_full"],
+      "block_order": [
+        "offer_kEjbRc",
+        "offer_Nqmbtc"
+      ],
+      "name": "Xmas Offers",
       "settings": {
         "heading": "Two ways to gift & save",
         "subheading": "Pick the window that works for you. Holiday pricing is already applied to every marked bike.",
@@ -70,9 +80,53 @@
         "padding_bottom": 72
       }
     },
+    "offers": {
+      "type": "bf-offers",
+      "blocks": {
+        "offer_flash": {
+          "type": "offer",
+          "settings": {
+            "image": "shopify://shop_images/351200.png",
+            "image_mobile": "shopify://shop_images/35M_cd69b2d2-664e-4245-bc02-62c8ec33f622.png",
+            "kicker": "NEW ARRIVAL",
+            "heading": "LATEST FOLDING E-TRIKE",
+            "value_text": "$500 OFF EARLY BIRD",
+            "date_text": "NOV 5-30 ONLY",
+            "button_text": "Shop MF-35 NOW",
+            "button_link": "shopify://products/mf-35",
+            "accent": "yellow"
+          }
+        },
+        "offer_full": {
+          "type": "offer",
+          "settings": {
+            "image": "shopify://shop_images/252.png",
+            "image_mobile": "shopify://shop_images/25m.png",
+            "kicker": "FULL EVENT",
+            "heading": "Our biggest savings of the year.",
+            "value_text": "UP TO $1,100 OFF",
+            "date_text": "NOV 5 - NOV 30",
+            "button_text": "Shop MF-25 NOW",
+            "button_link": "shopify://collections/e-bike",
+            "accent": "black"
+          }
+        }
+      },
+      "block_order": [
+        "offer_flash",
+        "offer_full"
+      ],
+      "disabled": true,
+      "name": "BF Offers",
+      "settings": {
+        "heading": "Two ways to save",
+        "subheading": "Pick the window that works for you. Black Friday pricing is already applied to every marked bike.",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
     "deals": {
       "type": "featured-collection",
-      "name": "Christmas Deals",
       "blocks": {
         "product_mf35": {
           "type": "product",
@@ -99,61 +153,73 @@
           }
         }
       },
-      "block_order": ["product_mf35", "product_mf30", "product_mf33", "product_mf25"],
+      "block_order": [
+        "product_mf35",
+        "product_mf30",
+        "product_mf33",
+        "product_mf25"
+      ],
+      "name": "Black Friday Deals",
       "settings": {
-        "heading": "CHRISTMAS DEALS",
+        "heading": "BLACK FRIDAY DEALS",
         "subheading": "Every bike below is already marked down. The strikethrough price is what you save.",
         "columns": "4",
-        "badge_label": "HOLIDAY DEAL",
+        "badge_label": "",
         "bg": "christmas"
       }
     },
     "faq": {
       "type": "faq",
-      "name": "Holiday FAQ",
       "blocks": {
         "question_savings": {
           "type": "question",
           "settings": {
-            "question": "How much can I save during the holiday sale?",
-            "answer": "<p>Every bike on this page is already discounted - look for the strikethrough price on each card. Right now that is up to $1,100 off the MF-25 Step-Thru Commuter E-Bike, $900 off the MF-30 Electric Trike, $600 off the MF-33 Passenger Trike and $500 off the MF-35 Folding Electric Tricycle. No coupon code needed.</p>"
+            "question": "How much can I save during Black Friday?",
+            "answer": "<p>Every bike on this page is already discounted - look for the strikethrough price on each card. Take advantage of the best prices of the year during our Black Friday event—don’t miss out! Please check the individual product pages for specific discount details.</p>"
           }
         },
         "question_dates": {
           "type": "question",
           "settings": {
-            "question": "When does the holiday sale end?",
-            "answer": "<p>Holiday pricing runs through December 24. The countdown at the top of this page shows exactly how long is left, so order early if you want it in time for Christmas.</p>"
+            "question": "When does the Black Friday sale end?",
+            "answer": "<p>Black Friday pricing runs through November 30. The countdown at the top of this page shows exactly how long is left.</p>"
           }
         },
         "question_shipping": {
           "type": "question",
           "settings": {
-            "question": "Is shipping included in the holiday price?",
+            "question": "Is shipping included in the Black Friday price?",
             "answer": "<p>Yes. Shipping is free to all 48 contiguous US states, and orders ship from our California warehouse in 2-7 business days. Alaska, Hawaii and remote areas are excluded.</p>"
           }
         },
         "question_warranty": {
           "type": "question",
           "settings": {
-            "question": "Does the warranty still apply to holiday purchases?",
-            "answer": "<p>Absolutely. Every bike sold during the sale carries the same 2-year warranty on the motor, battery and frame, backed by our US-based support team. The holiday sale is a discount, not a different product.</p>"
+            "question": "Does the warranty still apply to Black Friday purchases?",
+            "answer": "<p>Absolutely. Every bike sold during the sale carries the same 2-year warranty on the motor, battery and frame, backed by our US-based support team. Black Friday is a discount, not a different product.</p>"
           }
         },
         "question_payments": {
           "type": "question",
           "settings": {
             "question": "Can I pay in installments during the sale?",
-            "answer": "<p>Yes. Shop Pay is available at checkout for interest-free financing, so you can split the holiday price into monthly payments and still get the full discount.</p>"
+            "answer": "<p>Yes. Shop Pay is available at checkout for interest-free financing, so you can split the Black Friday price into monthly payments and still get the full discount.</p>"
           }
         }
       },
-      "block_order": ["question_savings", "question_dates", "question_shipping", "question_warranty", "question_payments"],
+      "block_order": [
+        "question_savings",
+        "question_dates",
+        "question_shipping",
+        "question_warranty",
+        "question_payments"
+      ],
+      "name": "Black Friday FAQ",
       "settings": {
-        "heading": "Holiday & Christmas questions",
+        "heading": "Black Friday questions",
         "subheading": "Everything else you might be wondering about.",
-        "cta_text": "Real people, real support",
-        "cta_link": "shopify://pages/contact",
+        "cta_text": "Still have questions?",
+        "cta_link": "mailto:sales@maxfoot.bike",
         "bg": "christmas",
         "padding_top": 36,
         "padding_bottom": 36
@@ -161,11 +227,11 @@
     },
     "cta": {
       "type": "cta-strip",
-      "name": "Xmas CTA",
+      "name": "BF CTA",
       "settings": {
-        "title": "Ready to ride for Christmas?",
+        "title": "Ready to ride?",
         "subtitle": "Ships from our CA warehouse. Delivery in 2-7 business days.",
-        "button_text": "Shop Holiday Deals",
+        "button_text": "Shop Black Friday Deals",
         "button_link": "shopify://collections/all-products",
         "button2_text": "",
         "button2_link": "",
@@ -174,13 +240,13 @@
     },
     "newsletter": {
       "type": "newsletter",
-      "name": "Xmas Newsletter",
+      "name": "BF Newsletter",
       "settings": {
-        "title": "Join the holiday drops first",
-        "subtitle": "Holiday pricing, secret deals and restock alerts - straight to your inbox before they hit the site.",
+        "title": "SEE THE DROP FIRST",
+        "subtitle": "Black Friday pricing, secret deals and restock alerts - straight to your inbox before they hit the site.",
         "show_first_name": false,
         "placeholder": "Your email",
-        "button_label": "Get holiday alerts",
+        "button_label": "Get early access",
         "disclaimer": "<p>We respect your inbox. Unsubscribe anytime.</p>",
         "bg_color": "#ffc000",
         "bg": "christmas",
@@ -191,5 +257,14 @@
       }
     }
   },
-  "order": ["hero", "ticker", "offers", "deals", "faq", "cta", "newsletter"]
+  "order": [
+    "hero",
+    "ticker",
+    "xmas_offers_9TPyAg",
+    "offers",
+    "deals",
+    "faq",
+    "cta",
+    "newsletter"
+  ]
 }
