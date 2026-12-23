@@ -1,10 +1,15 @@
 {%- comment -%}
-  Product 结构化数据（schema.org）
+  Product / ProductGroup 结构化数据（schema.org）
   由 layout/theme.liquid 在产品页渲染：{%- if request.page_type == 'product' -%}{%- render 'product-jsonld' -%}{%- endif -%}
 
   为什么需要：
     改之前线上产品页只有 Organization + BreadcrumbList，没有任何 Product JSON-LD，
     Google / ChatGPT / Perplexity / Gemini 读产品页时拿不到结构化的价格、库存、SKU、评分。
+
+  两种形态（schema.org 里 ProductGroup 是 Product 的子类，共用大部分字段）：
+    - 单变体商品（72 个）→ "Product" + 一个 offers
+    - 多变体商品（35 个，主力车型几乎都在这）→ "ProductGroup" + hasVariant 数组，
+      每个变体一个 Product + 自己的 offers（这样评分/退换政策/电池参数也都在）
 
   数据来源（全部自动更新，不用手改）：
     名称 / SKU / 价格 / 库存 / 变体 / 图片  → Shopify 商品数据
@@ -16,7 +21,9 @@
   注意：
     - judge.me 的评分是「型号家族级」的，同家族不同颜色商品会拿到同一份评分，
       每页都输出 aggregateRating 有被判重复评论标记的风险 → 不需要时把 mf_rating_enabled 改成 false。
-    - 退换政策按店铺退款政策：15 天退货窗口，个人原因退货收 20% 处理+运费；配件政策不同，所以只对 Bike/Trike 输出。
+    - 退换政策按店铺退款政策：15 天退货窗口，个人原因退货收 20% 处理+运费；
+      配件政策不同，所以只对整车类（product_type 含 Bike / Trike / Tricycle）输出。
+      注意 'Tricycle' 里没有 'Trike' 子串，两种写法都要判。
     - 没有输出 shippingDetails：店铺没有公示明确的运输时效区间，乱填会被判商家信息不准确。
     - 价格用 price | divided_by: 100.0，不能用 money_without_currency（官方文档：逗号小数位地区会产出非法价格值）。
 {%- endcomment -%}
@@ -47,9 +54,14 @@
   assign battery_ah = product.metafields['custom']['battery_capacity'].value
 
   assign ptype = product.type | default: ''
-  assign is_bike = false
-  if ptype contains 'Bike' or ptype contains 'Trike'
-    assign is_bike = true
+  assign is_vehicle = false
+  if ptype contains 'Bike' or ptype contains 'Trike' or ptype contains 'Tricycle'
+    assign is_vehicle = true
+  endif
+
+  assign is_group = false
+  if product.variants.size > 1
+    assign is_group = true
   endif
 
   assign the_variant = product.selected_or_first_available_variant
@@ -57,17 +69,13 @@
 -%}
 
 <script type="application/ld+json">
-{%- if product.variants.size > 1 -%}
-{{ product | structured_data }}
-{%- else -%}
 {
   "@context": "https://schema.org",
-  "@type": "Product",
+  "@type": {% if is_group %}"ProductGroup"{% else %}"Product"{% endif %},
   "@id": {{ canonical_url | append: '#product' | json }},
   "name": {{ product.title | json }},
   "description": {{ desc | json }},
   "url": {{ canonical_url | json }},
-  "sku": {{ the_variant.sku | json }},
   "productID": {{ product.id | json }},
   {%- if product.images.size > 0 -%}
   "image": [
@@ -111,6 +119,38 @@
     {%- endif -%}
   ],
   {%- endif -%}
+  {%- if is_group -%}
+  "hasVariant": [
+    {%- for variant in product.variants -%}
+    {
+      "@type": "Product",
+      "@id": {{ variant.url | append: '#variant' | json }},
+      "name": {{ variant.title | json }},
+      "sku": {{ variant.sku | json }},
+      "url": {{ variant.url | json }},
+      {%- if variant.image -%}
+      "image": [ {{ variant.image | image_url: width: 1200 | prepend: 'https:' | json }} ],
+      {%- endif -%}
+      "offers": {
+        "@type": "Offer",
+        "@id": {{ variant.url | append: '#offer' | json }},
+        "url": {{ variant.url | json }},
+        "sku": {{ variant.sku | json }},
+        "name": {{ variant.title | json }},
+        "price": {{ variant.price | divided_by: 100.0 | round: 2 | json }},
+        "priceCurrency": {{ cart.currency.iso_code | json }},
+        "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {
+          "@type": "Organization",
+          "name": {{ shop.name | json }}
+        }
+      }
+    }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ]
+  {%- else -%}
+  "sku": {{ the_variant.sku | json }},
   "offers": {
     "@type": "Offer",
     "@id": {{ the_variant.url | append: '#offer' | json }},
@@ -126,7 +166,8 @@
       "name": {{ shop.name | json }}
     }
   }
-  {%- if is_bike -%}
+  {%- endif -%}
+  {%- if is_vehicle -%}
   ,"hasMerchantReturnPolicy": {
     "@type": "MerchantReturnPolicy",
     "applicableCountry": "US",
@@ -138,5 +179,4 @@
   }
   {%- endif -%}
 }
-{%- endif -%}
 </script>

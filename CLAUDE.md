@@ -172,11 +172,15 @@
   1. `Organization` —— 品牌实体。`contactPoint.telephone` 曾是占位符 `+1-XXX-XXX-XXXX`，已改成真实客服号 `+1-818-305-6122` + `support@maxfoot.bike` + 营业时间（周一至周五 10:00-17:30 PST、周六 10:00-16:30 PST）。`logo` 原来写死 `https://maxfoot.bike/logo.png`（**404**），改成 `settings.logo` 有值时取主题 logo，否则回落 `/cdn/shop/files/3209422033800015270.png`
   2. `BreadcrumbList` —— 目前**只有 Home 一级**（全站硬编码），产品页/文章页的层级还没做
   3. `Product` —— **新增**，`{%- if request.page_type == 'product' -%}{%- render 'product-jsonld' -%}{%- endif -%}`
-- **`snippets/product-jsonld.liquid`（新增 snippet）**：单变体商品自己拼 Product JSON-LD（价格 / 库存 / SKU / 图片 / brand / category / 电池参数 / judge.me 评分 / 退换政策），**多变体商品自动回落到 Shopify 官方 `{{ product | structured_data }}`**（输出 ProductGroup）。
+- **`snippets/product-jsonld.liquid`（新增 snippet）**：按变体数分两种形态（schema.org 里 ProductGroup 是 Product 的子类，共用大部分字段）：
+  - **单变体商品（72 个）** → `"Product"` + 一个 `offers`
+  - **多变体商品（35 个，主力车型几乎都在这）** → `"ProductGroup"` + `hasVariant` 数组，每个变体一个 Product + 自己的 offers（评分/退换政策/电池参数都保留；**不要退回官方 `{{ product | structured_data }}`，那个只有 name/brand/image/offers，评分和退换政策会丢**）
+  - 两种形态共用：name / description / url / productID / image / brand / category / productCategory / aggregateRating / additionalProperty / hasMerchantReturnPolicy
 - **为什么产品页原本没有 Product schema**：Dawn 只在 `sections/featured-product.liquid` 里输出 `{{ product | structured_data }}`，**产品页模板本来就没有**。所以 AI 引擎读产品页拿不到任何结构化价格/库存/评分。
 - **坑 1 —— judge.me 评分是「型号家族级」**：同家族不同颜色商品（MF-25 蓝/绿/灰是三个独立 Product）拿到同一份评论数与均分，每页都输出 `aggregateRating` 有被判重复评论标记的风险 → snippet 顶部 `mf_rating_enabled` 可一键关掉。
 - **坑 2 —— schema 价格不能用 `money_without_currency`**：它按店铺货币格式输出，逗号小数位地区会产出非法价格值（Shopify 官方文档点名）。正确写法 `product.price | divided_by: 100.0 | round: 2`。
 - **坑 3 —— `mainEntityOfPage` 别用 `request.origin | append: page.url`**：文章页 `page.url` 是 `/`，拼出来是首页地址。`sections/main-article.liquid` 的 Article JSON-LD 已改成 `{{ canonical_url | json }}` 并补了 `dateModified`。
+- **坑 4 —— `product_type` 判整车要写三种**：全店整车类型是 `Electric Bike` / `Electric Tricycle For Adults` / `Electric Tricycle For 2 Adults` / `Fat Tire Electric Trikes For Adults` / `Folding Electric Tricycle For Adult`。**`Tricycle` 里没有 `Trike` 子串**，只判 `Bike`/`Trike` 会漏掉 9 个三轮车商品（退换政策不输出）。
 - **没有输出 `shippingDetails`**：店铺只公示了「48 州免运费、1-2 个工作日发货」，没有运输时效区间；Google 要求填 `transitTime`，乱填会被判商家商品信息不准确。政策确定后再补。
 - **改 schema 后**：Shopify admin 里旧 section instance 仍引用旧字段 → 需用户 reset / 删了重加。
 
