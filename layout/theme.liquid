@@ -368,11 +368,27 @@ function uet_report_conversion() {
   "@type": "Organization",
   "name": "MaxFoot Electric Bike",
   "url": "https://maxfoot.bike",
-  "logo": "https://maxfoot.bike/logo.png",
+  "logo": {% if settings.logo != blank %}{{ settings.logo | image_url: width: 500 | prepend: 'https:' | json }}{% else %}"https://maxfoot.bike/cdn/shop/files/3209422033800015270.png"{% endif %},
   "contactPoint": {
     "@type": "ContactPoint",
-    "telephone": "+1-XXX-XXX-XXXX",
-    "contactType": "customer service"
+    "telephone": "+1-818-305-6122",
+    "email": "support@maxfoot.bike",
+    "contactType": "customer service",
+    "areaServed": "US",
+    "hoursAvailable": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "10:00",
+        "closes": "17:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday"],
+        "opens": "10:00",
+        "closes": "16:30"
+      }
+    ]
   },
   "sameAs": [
     "https://www.facebook.com/maxfootbike",
@@ -395,6 +411,10 @@ function uet_report_conversion() {
   ]
 }
 </script>
+
+{%- if request.page_type == 'product' -%}
+  {%- render 'product-jsonld' -%}
+{%- endif -%}
 
 
 </head>

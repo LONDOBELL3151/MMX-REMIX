@@ -11,7 +11,7 @@
 - **绝不碰**：`Desktop\maxfoot-theme\`（legacy 备份）、`Desktop\dawn\`（Dawn 原版 workspace，**不是**本工程）。
 - **同步链路**：`git push origin main` → GitHub → Shopify GitHub 整合 → CDN。**经常卡 5+ 分钟**；看到 `Update from Shopify for theme MMX-REMIX/main` bot commit 属正常。
 - **设计稿**：根目录 `pdp-mockup-*.html`（mf25-stitch 的设计来源，已在 `.gitignore`，仅本地参考）；`stitch_mf_35_trike_pdp_design.zip`（mf35-stitch 设计源，**未 gitignore——commit 前决定是否纳入**，当前仅解到 `temp_mf35_design/` 用作设计参考）。
-- **规模实测**：150 sections（147 liquid + 3 group）、65 templates（含 `customers/` 7 个账户模板 + `product.electric-dirt-bike.json` + `product.mf-35-stitch.json` + `page.black-friday.json` + `page.christmas.json` + `collection.mf-33.json`）、97 snippets、150 assets、**31 种语言 locale**。
+- **规模实测**：150 sections（147 liquid + 3 group）、65 templates（含 `customers/` 7 个账户模板 + `product.electric-dirt-bike.json` + `product.mf-35-stitch.json` + `page.black-friday.json` + `page.christmas.json` + `collection.mf-33.json`）、98 snippets、150 assets、**31 种语言 locale**。
 
 ## 1. 新对话开机序列
 
@@ -165,6 +165,20 @@
   - `cta-strip.liquid` → `bg: christmas`（绿底 + 金顶边 + 红按钮）
   - `newsletter.liquid` → 新增 `bg` 设置（dark / christmas）→ 绿底 + 金标题 + 红按钮
 - **类名前缀** `.xmas-*`；文案硬编码英文（同其他家族）。
+
+### 5.7 AEO / JSON-LD 结构化数据（2026-12 新增）
+
+- **三块 JSON-LD 都在 `layout/theme.liquid` 的 `</head>` 前**（约 365-410 行），不是 Dawn 那种放在 `sections/header.liquid`：
+  1. `Organization` —— 品牌实体。`contactPoint.telephone` 曾是占位符 `+1-XXX-XXX-XXXX`，已改成真实客服号 `+1-818-305-6122` + `support@maxfoot.bike` + 营业时间（周一至周五 10:00-17:30 PST、周六 10:00-16:30 PST）。`logo` 原来写死 `https://maxfoot.bike/logo.png`（**404**），改成 `settings.logo` 有值时取主题 logo，否则回落 `/cdn/shop/files/3209422033800015270.png`
+  2. `BreadcrumbList` —— 目前**只有 Home 一级**（全站硬编码），产品页/文章页的层级还没做
+  3. `Product` —— **新增**，`{%- if request.page_type == 'product' -%}{%- render 'product-jsonld' -%}{%- endif -%}`
+- **`snippets/product-jsonld.liquid`（新增 snippet）**：单变体商品自己拼 Product JSON-LD（价格 / 库存 / SKU / 图片 / brand / category / 电池参数 / judge.me 评分 / 退换政策），**多变体商品自动回落到 Shopify 官方 `{{ product | structured_data }}`**（输出 ProductGroup）。
+- **为什么产品页原本没有 Product schema**：Dawn 只在 `sections/featured-product.liquid` 里输出 `{{ product | structured_data }}`，**产品页模板本来就没有**。所以 AI 引擎读产品页拿不到任何结构化价格/库存/评分。
+- **坑 1 —— judge.me 评分是「型号家族级」**：同家族不同颜色商品（MF-25 蓝/绿/灰是三个独立 Product）拿到同一份评论数与均分，每页都输出 `aggregateRating` 有被判重复评论标记的风险 → snippet 顶部 `mf_rating_enabled` 可一键关掉。
+- **坑 2 —— schema 价格不能用 `money_without_currency`**：它按店铺货币格式输出，逗号小数位地区会产出非法价格值（Shopify 官方文档点名）。正确写法 `product.price | divided_by: 100.0 | round: 2`。
+- **坑 3 —— `mainEntityOfPage` 别用 `request.origin | append: page.url`**：文章页 `page.url` 是 `/`，拼出来是首页地址。`sections/main-article.liquid` 的 Article JSON-LD 已改成 `{{ canonical_url | json }}` 并补了 `dateModified`。
+- **没有输出 `shippingDetails`**：店铺只公示了「48 州免运费、1-2 个工作日发货」，没有运输时效区间；Google 要求填 `transitTime`，乱填会被判商家商品信息不准确。政策确定后再补。
+- **改 schema 后**：Shopify admin 里旧 section instance 仍引用旧字段 → 需用户 reset / 删了重加。
 
 ## 6. README 导航速查（深度文档入口）
 

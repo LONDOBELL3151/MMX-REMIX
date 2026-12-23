@@ -1,0 +1,142 @@
+{%- comment -%}
+  Product 结构化数据（schema.org）
+  由 layout/theme.liquid 在产品页渲染：{%- if request.page_type == 'product' -%}{%- render 'product-jsonld' -%}{%- endif -%}
+
+  为什么需要：
+    改之前线上产品页只有 Organization + BreadcrumbList，没有任何 Product JSON-LD，
+    Google / ChatGPT / Perplexity / Gemini 读产品页时拿不到结构化的价格、库存、SKU、评分。
+
+  数据来源（全部自动更新，不用手改）：
+    名称 / SKU / 价格 / 库存 / 变体 / 图片  → Shopify 商品数据
+    评分与评论数                          → judge.me metafield（judgeme.review_widget_data）
+    描述                                  → global.description_tag metafield，无则用商品描述
+    电池电压 / 容量                        → custom.battery_volts / custom.battery_capacity
+    Google 商品类目                       → mc-facebook.google_product_category
+
+  注意：
+    - judge.me 的评分是「型号家族级」的，同家族不同颜色商品会拿到同一份评分，
+      每页都输出 aggregateRating 有被判重复评论标记的风险 → 不需要时把 mf_rating_enabled 改成 false。
+    - 退换政策按店铺退款政策：15 天退货窗口，个人原因退货收 20% 处理+运费；配件政策不同，所以只对 Bike/Trike 输出。
+    - 没有输出 shippingDetails：店铺没有公示明确的运输时效区间，乱填会被判商家信息不准确。
+    - 价格用 price | divided_by: 100.0，不能用 money_without_currency（官方文档：逗号小数位地区会产出非法价格值）。
+{%- endcomment -%}
+
+{%- liquid
+  assign mf_rating_enabled = true
+
+  assign mf_reviews = product.metafields.judgeme.review_widget_data.value
+  assign review_count = 0
+  assign review_rating = 0
+  if mf_reviews != blank
+    assign review_count = mf_reviews.number_of_reviews | default: 0
+    assign review_rating = mf_reviews.average_rating | default: 0 | plus: 0
+  endif
+
+  assign gpc = product.metafields['mc-facebook']['google_product_category'].value
+
+  assign desc = product.metafields['global']['description_tag'].value
+  if desc == blank
+    assign desc = product.description
+  endif
+  assign desc = desc | strip_html | strip_newlines | strip | truncate: 5000
+  if desc == blank
+    assign desc = product.title
+  endif
+
+  assign battery_v = product.metafields['custom']['battery_volts'].value
+  assign battery_ah = product.metafields['custom']['battery_capacity'].value
+
+  assign ptype = product.type | default: ''
+  assign is_bike = false
+  if ptype contains 'Bike' or ptype contains 'Trike'
+    assign is_bike = true
+  endif
+
+  assign the_variant = product.selected_or_first_available_variant
+  assign the_price = the_variant.price | divided_by: 100.0 | round: 2
+-%}
+
+<script type="application/ld+json">
+{%- if product.variants.size > 1 -%}
+{{ product | structured_data }}
+{%- else -%}
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": {{ canonical_url | append: '#product' | json }},
+  "name": {{ product.title | json }},
+  "description": {{ desc | json }},
+  "url": {{ canonical_url | json }},
+  "sku": {{ the_variant.sku | json }},
+  "productID": {{ product.id | json }},
+  {%- if product.images.size > 0 -%}
+  "image": [
+    {%- for img in product.images limit: 6 -%}
+      {{ img | image_url: width: 1600 | prepend: 'https:' | json }}{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  {%- endif -%}
+  "brand": {
+    "@type": "Brand",
+    "name": {{ product.vendor | json }}
+  },
+  "category": {{ ptype | json }},
+  {%- if gpc != blank -%}
+  "productCategory": {{ gpc | json }},
+  {%- endif -%}
+  {%- if mf_rating_enabled and review_count > 0 -%}
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": {{ review_rating }},
+    "reviewCount": {{ review_count }},
+    "bestRating": 5,
+    "worstRating": 1
+  },
+  {%- endif -%}
+  {%- if battery_v != blank or battery_ah != blank -%}
+  "additionalProperty": [
+    {%- if battery_v != blank -%}
+    {
+      "@type": "PropertyValue",
+      "name": "Battery voltage",
+      "value": {{ battery_v | json }}
+    }{%- unless battery_ah == blank -%},{%- endunless -%}
+    {%- endif -%}
+    {%- if battery_ah != blank -%}
+    {
+      "@type": "PropertyValue",
+      "name": "Battery capacity",
+      "value": {{ battery_ah | json }}
+    }
+    {%- endif -%}
+  ],
+  {%- endif -%}
+  "offers": {
+    "@type": "Offer",
+    "@id": {{ the_variant.url | append: '#offer' | json }},
+    "url": {{ the_variant.url | json }},
+    "sku": {{ the_variant.sku | json }},
+    "name": {{ the_variant.title | json }},
+    "price": {{ the_price | json }},
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "availability": "https://schema.org/{% if the_variant.available %}InStock{% else %}OutOfStock{% endif %}",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+    }
+  }
+  {%- if is_bike -%}
+  ,"hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "US",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 15,
+    "returnMethod": "https://schema.org/ReturnMethodMail",
+    "returnFees": "https://schema.org/ReturnFees",
+    "returnShippingFees": "https://schema.org/ReturnShippingFees"
+  }
+  {%- endif -%}
+}
+{%- endif -%}
+</script>
